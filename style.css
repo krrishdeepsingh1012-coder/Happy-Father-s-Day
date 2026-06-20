@@ -1,0 +1,380 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+color:white;
+overflow-x:hidden;
+background:#050505;
+position:relative;
+}
+
+/* LOADER */
+
+#loader{
+position:fixed;
+inset:0;
+background:#050505;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#loader h1{
+margin-bottom:30px;
+text-align:center;
+}
+
+.loader-bar{
+width:280px;
+height:10px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+}
+
+.loader-progress{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#FFD700,#ffffff);
+animation:loading 3s forwards;
+}
+
+@keyframes loading{
+to{
+width:100%;
+}
+}
+
+/* AURORA */
+
+.aurora{
+position:fixed;
+inset:0;
+z-index:-5;
+
+background:
+radial-gradient(circle at 20% 20%,rgba(122,0,255,.35),transparent 35%),
+radial-gradient(circle at 80% 20%,rgba(0,170,255,.25),transparent 40%),
+radial-gradient(circle at 50% 80%,rgba(255,215,0,.15),transparent 35%);
+
+background-size:200% 200%;
+
+animation:auroraMove 15s ease infinite;
+
+}
+
+@keyframes auroraMove{
+
+0%{
+    background-position:0% 50%;
+}
+
+50%{
+    background-position:100% 50%;
+}
+
+100%{
+    background-position:0% 50%;
+}
+
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-4;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+}
+
+/* CURSOR GLOW */
+
+.cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+background:
+radial-gradient(circle,
+rgba(255,215,0,.2),
+transparent 70%);
+filter:blur(70px);
+pointer-events:none;
+z-index:-2;
+}
+
+/* MUSIC BUTTON */
+
+#musicBtn{
+position:fixed;
+top:20px;
+right:20px;
+
+width:55px;
+height:55px;
+
+border:none;
+border-radius:50%;
+
+background:rgba(255,255,255,.1);
+color:white;
+
+backdrop-filter:blur(10px);
+
+cursor:pointer;
+
+z-index:100;
+
+}
+
+/* GENERAL SECTIONS */
+
+section{
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+padding:80px 25px;
+
+text-align:center;
+
+}
+
+/* HERO */
+
+.hero h1{
+font-size:clamp(3rem,8vw,7rem);
+font-weight:900;
+}
+
+.hero p{
+margin-top:20px;
+max-width:700px;
+font-size:1.3rem;
+line-height:1.8;
+}
+
+.scroll-down{
+margin-top:50px;
+font-size:3rem;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(15px);
+}
+}
+
+/* INTRO */
+
+.intro-story h2{
+max-width:800px;
+line-height:1.8;
+font-size:clamp(2rem,4vw,3rem);
+}
+
+/* PHOTO SECTION */
+
+.photo-section h2{
+max-width:850px;
+margin-top:40px;
+line-height:1.8;
+}
+
+.photo-card{
+
+width:350px;
+height:450px;
+
+border-radius:30px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+box-shadow:
+0 25px 50px rgba(0,0,0,.4);
+
+transition:.4s;
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+50%{
+    transform:translateY(-15px);
+}
+
+}
+
+.photo-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* WORDS */
+
+.words{
+gap:30px;
+}
+
+.words span{
+
+font-size:clamp(2rem,5vw,4rem);
+
+font-weight:700;
+
+opacity:.5;
+
+transition:.4s;
+
+}
+
+.words span:hover{
+
+opacity:1;
+
+transform:scale(1.1);
+
+}
+
+/* TIMELINE */
+
+.timeline h2{
+margin-bottom:40px;
+}
+
+.timeline-card{
+
+width:min(500px,90%);
+
+margin:15px;
+
+padding:25px;
+
+border-radius:25px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:
+1px solid rgba(255,255,255,.1);
+
+}
+
+.timeline-card h3{
+margin-bottom:10px;
+}
+
+/* STATS */
+
+.stats{
+gap:50px;
+}
+
+.stat{
+margin:20px;
+}
+
+.counter,
+.infinite{
+font-size:4rem;
+font-weight:900;
+}
+
+/* LETTER */
+
+.letter{
+
+max-width:900px;
+
+background:white;
+
+color:black;
+
+padding:50px;
+
+border-radius:30px;
+
+line-height:2;
+
+box-shadow:
+0 25px 50px rgba(0,0,0,.4);
+
+}
+
+.letter h2{
+margin-bottom:20px;
+}
+
+/* ENDING */
+
+.ending h1{
+font-size:clamp(4rem,10vw,8rem);
+}
+
+.ending h2{
+font-size:clamp(2rem,5vw,4rem);
+margin-top:20px;
+}
+
+.ending h3{
+margin-top:20px;
+}
+
+.signature{
+margin-top:40px;
+font-size:1.2rem;
+opacity:.8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.photo-card{
+    width:280px;
+    height:380px;
+}
+
+.letter{
+    padding:30px;
+}
+
+.counter,
+.infinite{
+    font-size:3rem;
+}
+
+}
